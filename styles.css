@@ -1,0 +1,1557 @@
+/* 基礎樣式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft JhengHei', 'PingFang TC', 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 時間軸標題區域 */
+.timeline-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 20px 0;
+}
+
+.timeline-header h1 {
+    font-size: 2.2rem;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #7f8c8d;
+    font-weight: 300;
+}
+
+/* 大學區域 */
+.university-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 30px 20px;
+    margin: 12px 0; /* 減少上下間距，讓手機更容易同時看到 */
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.university-section h3 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.university-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.university-item {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    box-shadow: 0 3px 10px rgba(52, 152, 219, 0.3);
+    border: 2px solid transparent;
+}
+
+.university-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+    border-color: #2980b9;
+}
+
+.university-item:active {
+    transform: translateY(-1px);
+}
+
+/* 大學分類：圓形輪播與全屏清單 */
+.university-carousel {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 8px 4px;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 14px;
+    padding: 6px 8px;
+}
+
+.category-circle {
+    flex: 0 0 auto;
+    width: min(80vw, 320px);
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    position: relative;
+    scroll-snap-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    border: 6px solid transparent;
+    background: radial-gradient(120% 120% at 30% 30%, #ffffff, #f3f6fb);
+}
+
+.category-circle.special-selection { border-color: #3498db; }
+.category-circle.application { border-color: #2ecc71; }
+.category-circle.distribution { border-color: #e67e22; }
+
+.circle-content {
+    text-align: center;
+    padding: 14px;
+    max-width: 80%;
+}
+
+.circle-content h4 {
+    margin-bottom: 6px;
+    font-weight: 800;
+    color: #2c3e50;
+}
+
+.circle-count {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #2c3e50;
+    margin-bottom: 8px;
+}
+
+.circle-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    max-height: 55%;
+    overflow: auto;
+}
+
+/* 使圈內學校為可點擊的卡片樣式（僅限圓內） */
+.circle-preview .university-item {
+    display: inline-block;
+    background: #eef2f7;
+    border: 1px solid #dde5ef;
+    color: #2c3e50;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.circle-preview .university-item:hover {
+    background: #3498db;
+    color: #fff;
+    border-color: #3498db;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+    .category-circle { width: min(84vw, 260px); }
+}
+
+/* 大學分類分頁與橫向滑動 */
+.university-tabs {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.university-tab {
+    padding: 8px 14px;
+    border-radius: 20px;
+    background: #eceff4;
+    cursor: pointer;
+    font-weight: 600;
+    border: none;
+}
+
+.university-tab.active {
+    background: #3498db;
+    color: #fff;
+}
+
+.university-categories {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+}
+
+.category-track {
+    display: flex;
+    width: 300%;
+}
+
+.category-panel {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    padding: 4px 0;
+}
+
+/* 大學專頁 */
+.university-page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #f8f9fa;
+    z-index: 1000;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.university-page-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.back-btn {
+    background: #6c757d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    margin-right: 20px;
+}
+
+.back-btn:hover {
+    background: #5a6268;
+    transform: translateX(-3px);
+}
+
+.university-page-header h2 {
+    color: #2c3e50;
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.university-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.university-section-content {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid #3498db;
+}
+
+.university-section-content h3 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+    font-weight: 600;
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 10px;
+}
+
+.info-section,
+.events-section,
+.preparation-section,
+.registration-section,
+.exam-dates-section {
+    line-height: 1.6;
+}
+
+.info-item,
+.event-item,
+.preparation-item,
+.registration-item,
+.exam-date-item {
+    background: #f8f9fa;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    border-left: 4px solid #3498db;
+    transition: all 0.3s ease;
+}
+
+.info-item:hover,
+.event-item:hover,
+.preparation-item:hover,
+.registration-item:hover,
+.exam-date-item:hover {
+    background: #e9ecef;
+    transform: translateX(5px);
+}
+
+/* 時間軸包裝器 */
+.timeline-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 0; /* 稍微縮小與上下元素距離 */
+    min-height: 70vh;
+    overflow: hidden;
+    position: relative;
+    cursor: grab;
+    user-select: none;
+}
+
+.timeline-wrapper:active {
+    cursor: grabbing;
+}
+
+/* 時間軸容器 */
+.timeline-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 時間標籤 */
+.timeline-date-labels {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    color: #7f8c8d;
+    font-weight: 500;
+}
+
+.timeline-start-date,
+.timeline-end-date {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 5px 10px;
+    border-radius: 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+/* 滑動控制按鈕 */
+.timeline-controls {
+    position: static; /* 放在時間軸與大學之間 */
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 8px 0 12px; /* 與上下元素留較小間距 */
+    z-index: 10;
+}
+
+.scroll-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(52, 152, 219, 0.9);
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(52, 152, 219, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.scroll-btn:hover {
+    background: #3498db;
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+}
+
+.scroll-btn:active {
+    transform: scale(0.95);
+}
+
+/* 滾動指示器 */
+.timeline-wrapper::after { display: none; }
+
+@media (min-width: 769px) {
+    .timeline-wrapper::after {
+        display: none;
+    }
+}
+
+/* 時間軸主線 */
+.timeline {
+    position: relative;
+    height: 4px;
+    background: linear-gradient(to right, #3498db, #2ecc71, #e67e22);
+    border-radius: 2px;
+    width: 100%; /* 使用容器的100%寬度 */
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: none; /* 移除過渡效果，讓拖拽更流暢 */
+}
+
+/* 時間軸起點和終點 */
+.timeline::before,
+.timeline::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #2c3e50;
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    box-shadow: 0 0 0 3px white, 0 0 0 5px #2c3e50;
+}
+
+.timeline::before {
+    left: -6px;
+}
+
+.timeline::after {
+    right: -6px;
+}
+
+/* 現在時間指示器 */
+.timeline-now {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    pointer-events: none;
+}
+
+.timeline-now-line {
+    width: 3px;
+    height: 30px;
+    background: #e74c3c;
+    margin: 0 auto;
+    border-radius: 2px;
+    box-shadow: 0 0 10px rgba(231, 76, 60, 0.5);
+    animation: nowPulse 2s infinite;
+}
+
+@keyframes nowPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.timeline-now-label {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #e74c3c;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 2px 10px rgba(231, 76, 60, 0.3);
+}
+
+.timeline-now-label::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #e74c3c;
+}
+
+/* 時間軸項目 */
+.timeline-item {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    transition: transform 0.1s ease-out;
+    opacity: 0;
+    animation: fadeInUp 0.6s ease forwards;
+    will-change: transform; /* 優化動畫性能 */
+}
+
+.timeline-item:nth-child(even) {
+    animation-delay: 0.2s;
+}
+
+.timeline-item:nth-child(odd) {
+    animation-delay: 0.4s;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+    }
+}
+
+/* 時間軸圓點 */
+.timeline-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 4px solid white;
+    box-shadow: 0 0 0 4px;
+    position: relative;
+    transition: all 0.3s ease;
+    z-index: 2;
+}
+
+.timeline-dot:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 0 6px;
+}
+
+/* 時間軸標籤 */
+.timeline-label {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #2c3e50;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 12px 16px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    opacity: 1;
+    pointer-events: auto; /* 允許點擊標籤本身 */
+    min-width: 180px;
+    text-align: center;
+    border: 2px solid transparent;
+}
+
+/* 簡化標籤（預設顯示） */
+.timeline-label.simple {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+    min-width: 120px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 詳細標籤（懸停時顯示） */
+.timeline-label.detailed {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+    pointer-events: none; /* 預設不可點，顯示時再開 */
+}
+
+.timeline-item:hover .timeline-label.simple {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+    pointer-events: none; /* 隱藏時避免攔截點擊 */
+}
+
+.timeline-item:hover .timeline-label.detailed {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-5px);
+    pointer-events: auto; /* 顯示的詳細標籤可點擊 */
+}
+
+.timeline-item:hover .timeline-dot {
+    transform: scale(1.3);
+    box-shadow: 0 0 0 8px;
+}
+
+/* 標籤邊框顏色 */
+.timeline-item.special-selection .timeline-label {
+    border-color: rgba(52, 152, 219, 0.3);
+}
+
+.timeline-item.application .timeline-label {
+    border-color: rgba(46, 204, 113, 0.3);
+}
+
+.timeline-item.distribution .timeline-label {
+    border-color: rgba(230, 126, 34, 0.3);
+}
+
+.timeline-item.urgent .timeline-label {
+    border-color: rgba(231, 76, 60, 0.3);
+}
+
+/* 上方標籤 */
+.timeline-label.top {
+    bottom: 40px;
+}
+
+/* 下方標籤 */
+.timeline-label.bottom {
+    top: 40px;
+}
+
+/* 標籤內容樣式 */
+.timeline-date {
+    font-size: 0.8rem;
+    color: #7f8c8d;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.timeline-event {
+    font-size: 0.9rem;
+    color: #2c3e50;
+    font-weight: 600;
+    margin-bottom: 4px;
+    line-height: 1.2;
+}
+
+/* 簡化標籤內容樣式 */
+.timeline-label.simple .timeline-date {
+    font-size: 0.7rem;
+    margin-bottom: 2px;
+}
+
+.timeline-label.simple .timeline-event {
+    font-size: 0.8rem;
+    margin-bottom: 0;
+    line-height: 1.1;
+}
+
+.timeline-pathway {
+    font-size: 0.75rem;
+    color: #7f8c8d;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 10px;
+    display: inline-block;
+}
+
+.timeline-status {
+    font-size: 0.7rem;
+    font-weight: 600;
+    margin-top: 4px;
+    padding: 2px 6px;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+.timeline-status.urgent {
+    background: rgba(231, 76, 60, 0.1);
+    color: #e74c3c;
+}
+
+.timeline-status.past {
+    background: rgba(149, 165, 166, 0.1);
+    color: #95a5a6;
+}
+
+.timeline-date.past {
+    color: #95a5a6;
+    text-decoration: line-through;
+}
+
+.timeline-date.urgent {
+    color: #e74c3c;
+    font-weight: 700;
+}
+
+/* 升學管道標籤顏色 */
+.timeline-item.special-selection .timeline-pathway {
+    background: rgba(52, 152, 219, 0.1);
+    color: #3498db;
+}
+
+.timeline-item.application .timeline-pathway {
+    background: rgba(46, 204, 113, 0.1);
+    color: #2ecc71;
+}
+
+.timeline-item.distribution .timeline-pathway {
+    background: rgba(230, 126, 34, 0.1);
+    color: #e67e22;
+}
+
+.timeline-item.urgent .timeline-pathway {
+    background: rgba(231, 76, 60, 0.1);
+    color: #e74c3c;
+}
+
+/* 升學管道顏色 */
+.timeline-item.special-selection .timeline-dot {
+    background: #3498db;
+    box-shadow: 0 0 0 4px #3498db;
+}
+
+.timeline-item.application .timeline-dot {
+    background: #2ecc71;
+    box-shadow: 0 0 0 4px #2ecc71;
+}
+
+.timeline-item.distribution .timeline-dot {
+    background: #e67e22;
+    box-shadow: 0 0 0 4px #e67e22;
+}
+
+/* 緊急提醒樣式 */
+.timeline-item.urgent .timeline-dot {
+    background: #e74c3c;
+    box-shadow: 0 0 0 4px #e74c3c;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* 彈出視窗 */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 5% auto;
+    padding: 0;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.close:hover,
+.close:focus {
+    color: #000;
+    text-decoration: none;
+}
+
+.modal-body {
+    padding: 30px;
+}
+
+/* 彈出視窗標題 */
+.modal-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #ecf0f1;
+}
+
+.modal-header h2 {
+    font-size: 1.8rem;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.modal-pathway {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.modal-pathway.special-selection {
+    background: #3498db;
+}
+
+.modal-pathway.application {
+    background: #2ecc71;
+}
+
+.modal-pathway.distribution {
+    background: #e67e22;
+}
+
+.modal-date {
+    font-size: 1.1rem;
+    color: #7f8c8d;
+    margin-bottom: 10px;
+}
+
+.modal-countdown {
+    font-size: 1.2rem;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 25px;
+    color: white;
+    display: inline-block;
+}
+
+.modal-countdown.special-selection {
+    background: #3498db;
+}
+
+.modal-countdown.application {
+    background: #2ecc71;
+}
+
+.modal-countdown.distribution {
+    background: #e67e22;
+}
+
+.modal-countdown.urgent {
+    background: #e74c3c;
+    animation: urgentPulse 1.5s infinite;
+}
+
+/* 管理按鈕 */
+.management-buttons {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: #3498db;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: #95a5a6;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #7f8c8d;
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: #2ecc71;
+    color: white;
+}
+
+.btn-success:hover {
+    background: #27ae60;
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: #e74c3c;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #c0392b;
+    transform: translateY(-2px);
+}
+
+/* 表單樣式 */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #ecf0f1;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 30px;
+}
+
+/* 編輯模式樣式 */
+.edit-mode .timeline-item {
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.edit-mode .timeline-item:hover {
+    transform: scale(1.05);
+}
+
+.edit-mode .timeline-item::after {
+    content: '✏️';
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: #f39c12;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    cursor: pointer;
+    z-index: 10;
+    animation: editPulse 2s infinite;
+    box-shadow: 0 2px 8px rgba(243, 156, 18, 0.3);
+}
+
+@keyframes editPulse {
+    0%, 100% { 
+        transform: scale(1);
+        box-shadow: 0 2px 8px rgba(243, 156, 18, 0.3);
+    }
+    50% { 
+        transform: scale(1.1);
+        box-shadow: 0 4px 12px rgba(243, 156, 18, 0.5);
+    }
+}
+
+/* 編輯模式提示 */
+.edit-mode .timeline-item::before {
+    content: '點擊編輯';
+    position: absolute;
+    top: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #f39c12;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 15;
+}
+
+.edit-mode .timeline-item:hover::before {
+    opacity: 1;
+}
+
+/* 時間軸卡片 */
+.timeline-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    border-left: 5px solid;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.timeline-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, currentColor, transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.timeline-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.timeline-card:hover::before {
+    opacity: 1;
+}
+
+.timeline-item.special-selection .timeline-card {
+    border-left-color: #3498db;
+}
+
+.timeline-item.application .timeline-card {
+    border-left-color: #2ecc71;
+}
+
+.timeline-item.distribution .timeline-card {
+    border-left-color: #e67e22;
+}
+
+.timeline-item.urgent .timeline-card {
+    border-left-color: #e74c3c;
+    background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
+}
+
+/* 卡片標題 */
+.timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.timeline-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.timeline-pathway {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.timeline-item.special-selection .timeline-pathway {
+    background: #3498db;
+}
+
+.timeline-item.application .timeline-pathway {
+    background: #2ecc71;
+}
+
+.timeline-item.distribution .timeline-pathway {
+    background: #e67e22;
+}
+
+.timeline-item.urgent .timeline-pathway {
+    background: #e74c3c;
+}
+
+.timeline-date {
+    font-size: 1.1rem;
+    color: #7f8c8d;
+    font-weight: 500;
+}
+
+.timeline-countdown {
+    font-size: 1.2rem;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 25px;
+    color: white;
+    text-align: center;
+    min-width: 80px;
+}
+
+.timeline-item.special-selection .timeline-countdown {
+    background: #3498db;
+}
+
+.timeline-item.application .timeline-countdown {
+    background: #2ecc71;
+}
+
+.timeline-item.distribution .timeline-countdown {
+    background: #e67e22;
+}
+
+.timeline-item.urgent .timeline-countdown {
+    background: #e74c3c;
+    animation: urgentPulse 1.5s infinite;
+}
+
+@keyframes urgentPulse {
+    0%, 100% { background: #e74c3c; }
+    50% { background: #c0392b; }
+}
+
+/* 準備項目 */
+.timeline-preparation {
+    margin-top: 20px;
+}
+
+.timeline-preparation h4 {
+    font-size: 1.1rem;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.preparation-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 8px;
+}
+
+.preparation-list li {
+    background: #f8f9fa;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    color: #555;
+    border-left: 3px solid #3498db;
+    transition: all 0.2s ease;
+}
+
+.preparation-list li:hover {
+    background: #e3f2fd;
+    transform: translateX(5px);
+}
+
+/* 新的可勾選準備清單樣式 */
+.prep-progress {
+    display: inline-block;
+    margin: 6px 0 10px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #ecf5ff;
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 0.85rem;
+    border: 1px solid #d6ebff;
+}
+
+.prep-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+}
+
+.prep-item {
+    background: #f8f9fa;
+    border-radius: 6px;
+    padding: 8px 10px;
+    border: 1px solid #ecf0f1;
+    display: flex;
+    align-items: center;
+}
+
+.prep-item.readonly {
+    opacity: 0.85;
+}
+
+.prep-item label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.prep-checkbox {
+    width: 16px;
+    height: 16px;
+}
+
+.prep-text {
+    color: #2c3e50;
+    font-size: 0.95rem;
+}
+
+/* 標籤 */
+.timeline-schools {
+    margin-top: 20px;
+}
+
+.timeline-schools h4 {
+    font-size: 1.1rem;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.schools-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* 簡章說明樣式 */
+.brochure-block {
+    margin-top: 18px;
+}
+.brochure-block h4 { margin-bottom: 8px; }
+.brochure-desc { color:#2c3e50; margin: 6px 0 10px; }
+.brochure-links-view ul, .brochure-files-view ul { margin: 6px 0 0; padding-left: 18px; }
+.link-item a, .file-item a { color:#3498db; text-decoration:none; }
+.link-item a:hover, .file-item a:hover { text-decoration:underline; }
+
+/* 編輯表單內的簡章區塊 */
+.brochure-section .link-row input { flex: 1; }
+.brochure-links .link-row { align-items:center; }
+.brochure-files .file-item { background:#f8f9fa; border:1px solid #ecf0f1; border-radius:6px; padding:6px 8px; }
+
+.school-tag {
+    background: #ecf0f1;
+    color: #2c3e50;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 1px solid #bdc3c7;
+    transition: all 0.2s ease;
+}
+
+.school-tag:hover {
+    background: #3498db;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* 圖例 */
+.legend {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.legend h3 {
+    font-size: 1.3rem;
+    color: #2c3e50;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.legend-items {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1rem;
+    color: #555;
+}
+
+.legend-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px;
+}
+
+.legend-color.special-selection {
+    background: #3498db;
+    box-shadow: 0 0 0 2px #3498db;
+}
+
+.legend-color.application {
+    background: #2ecc71;
+    box-shadow: 0 0 0 2px #2ecc71;
+}
+
+.legend-color.distribution {
+    background: #e67e22;
+    box-shadow: 0 0 0 2px #e67e22;
+}
+
+/* 頁腳 */
+.footer {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 15px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+}
+
+.footer p {
+    color: #7f8c8d;
+    margin-bottom: 5px;
+}
+
+.footer a {
+    color: #3498db;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.footer a:hover {
+    color: #2980b9;
+    text-decoration: underline;
+}
+
+/* 響應式設計 */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .timeline-header h1 {
+        font-size: 1.8rem;
+    }
+    .timeline-header { margin-bottom: 16px; }
+    
+    .timeline-wrapper {
+        padding: 20px 0;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        min-height: 50vh;
+    }
+    
+    .timeline-container {
+        width: 90%;
+        max-width: 600px;
+    }
+    
+    .timeline {
+        height: 3px;
+    }
+    
+    .timeline-date-labels {
+        font-size: 0.8rem;
+        margin-bottom: 8px;
+    }
+    
+    .timeline-controls {
+        top: 10px;
+        right: 10px;
+    }
+    
+    .scroll-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
+    }
+    
+    /* 大學區域響應式 */
+    .university-section {
+        padding: 20px 15px;
+        margin: 15px 0;
+    }
+    
+    .university-item {
+        padding: 10px 16px;
+        font-size: 0.9rem;
+    }
+    
+    .university-page {
+        padding: 15px;
+    }
+    
+    .university-page-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    .university-section-content {
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+    
+    .timeline-dot {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .timeline-label {
+        font-size: 0.8rem;
+        padding: 8px 12px;
+        min-width: 150px;
+    }
+    
+    .timeline-label.simple {
+        padding: 4px 8px;
+        font-size: 0.7rem;
+        min-width: 100px;
+    }
+    
+    .timeline-label.simple .timeline-date {
+        font-size: 0.6rem;
+    }
+    
+    .timeline-label.simple .timeline-event {
+        font-size: 0.7rem;
+    }
+    
+    .timeline-date {
+        font-size: 0.7rem;
+    }
+    
+    .timeline-event {
+        font-size: 0.8rem;
+    }
+    
+    .timeline-pathway {
+        font-size: 0.7rem;
+    }
+    
+    .timeline-now-label {
+        font-size: 0.7rem;
+        padding: 3px 6px;
+    }
+    
+    .timeline-now-line {
+        height: 25px;
+    }
+    
+    .timeline-status {
+        font-size: 0.65rem;
+    }
+    
+    .timeline-label.top {
+        bottom: 30px;
+    }
+    
+    .timeline-label.bottom {
+        top: 30px;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 10% auto;
+    }
+    
+    .modal-body {
+        padding: 20px;
+    }
+    
+    .modal-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    .preparation-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .legend-items {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .timeline-header h1 {
+        font-size: 1.6rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    .timeline-card {
+        padding: 20px;
+    }
+    
+    .timeline-title {
+        font-size: 1.2rem;
+    }
+    
+    .schools-list {
+        justify-content: center;
+    }
+}
+
+/* iPhone 直向：壓縮「生活事件說明」高度 */
+@media (max-width: 480px) and (orientation: portrait) {
+    .legend { padding: 12px; margin-bottom: 12px; }
+    .legend h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .legend-items {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 8px;
+        justify-content: space-between;
+    }
+    .legend-item {
+        flex: 1 1 0;
+        min-width: 0;
+        justify-content: center;
+        gap: 6px;
+        font-size: 0.9rem;
+    }
+    .legend-color { width: 14px; height: 14px; }
+}
