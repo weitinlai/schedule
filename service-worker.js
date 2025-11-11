@@ -1,4 +1,4 @@
-const CACHE_NAME = 'schedule-cache-v1-20251106';
+const CACHE_NAME = 'schedule-cache-v2-20251111';
 const PRECACHE_URLS = [
   '/',
   '/index.html',

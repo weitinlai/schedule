@@ -1,3 +1,4 @@
+import { getTimeline, saveTimeline, addBackup, pruneBackups, requestPersistenceIfAvailable } from './storage/local-db.js';
 
 // 時間軸管理類
 class TimelineManager {
@@ -26,52 +27,36 @@ class TimelineManager {
         }
     }
 
-    // 從 Firestore 載入資料
-    async loadFromFirestore() {
-        try {
-            const docRef = doc(db, 'timeline', 'data');
-            const docSnap = await getDoc(docRef);
-            if (docSnap.exists()) {
-                this.timelineData = docSnap.data();
-                console.log('從 Firestore 載入資料成功');
-                return true;
-            }
-            return false;
-        } catch (error) {
-            console.error('Firestore 載入失敗:', error);
-            return false;
-        }
-    }
-
-    // 儲存到 Firestore
-    async saveToFirestore() {
-        try {
-            const docRef = doc(db, 'timeline', 'data');
-            await setDoc(docRef, this.timelineData);
-            console.log('資料已同步至 Firestore');
-        } catch (error) {
-            console.error('Firestore 儲存失敗:', error);
-            this.showSuccessMessage('⚠️ 資料同步失敗，請檢查網路');
-        }
-    }
+    // 已移除 Firestore，改用 IndexedDB 本地儲存（離線可用）
 
     // 載入時程資料
     async loadTimelineData() {
         try {
-            // 優先從 Firestore 載入
-            const loaded = await this.loadFromFirestore();
-            if (loaded) return;
-            
-            // Firestore 無資料，從 JSON 初始化
+            // 請求持久化（若瀏覽器支援），提升離線可靠度
+            await requestPersistenceIfAvailable();
+
+            // 先從本地 IndexedDB 讀取
+            const local = await getTimeline();
+            if (local && Utils.validateTimelineData(local)) {
+                this.timelineData = local;
+                return;
+            }
+
+            // 本地無資料則從 JSON 初始
             const response = await fetch(`timeline-data.json?ts=${Date.now()}`, { cache: 'no-store' });
             if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
             this.timelineData = await response.json();
-            
-            // 上傳初始資料至 Firestore
-            await this.saveToFirestore();
+
+            // 儲存至本地，並建立備份
+            await saveTimeline(this.timelineData);
+            await addBackup(this.timelineData).catch(() => {});
+            await pruneBackups(10).catch(() => {});
         } catch (error) {
             console.error('載入資料失敗:', error);
             this.timelineData = this.getDefaultData();
+            try {
+                await saveTimeline(this.timelineData);
+            } catch (_) {}
             console.log('使用預設資料');
         }
     }
@@ -570,7 +555,7 @@ class TimelineManager {
             parsed[idx].done = !!done;
             it.preparation = parsed.map(p => this.formatPrepItem(p));
             this.timelineData.lastUpdate = new Date().toISOString().split('T')[0];
-            await this.saveToFirestore();
+            await saveTimeline(this.timelineData);
             // 時間軸重新渲染以反映其他區塊可能的變化
             this.renderTimeline();
             this.updateLastUpdateTime();
@@ -946,7 +931,7 @@ class TimelineManager {
         this.timelineData.lastUpdate = new Date().toISOString().split('T')[0];
         
         // 同步到 Firestore
-        await this.saveToFirestore();
+        await saveTimeline(this.timelineData);
         
         // 重新渲染時間軸
         this.renderTimeline();
@@ -957,7 +942,7 @@ class TimelineManager {
         
         // 顯示成功訊息
         const action = this.currentEditingItem ? '更新' : '新增';
-        this.showSuccessMessage(`✅ 事件已${action}並同步至雲端！`);
+        this.showSuccessMessage(`✅ 事件已${action}並儲存！`);
     }
 
     // 刪除事件
@@ -972,7 +957,7 @@ class TimelineManager {
                     this.timelineData.timeline.splice(index, 1);
                     
                     // 同步到 Firestore
-                    await this.saveToFirestore();
+                    await saveTimeline(this.timelineData);
                     
                     this.renderTimeline();
                     this.updateLastUpdateTime();
