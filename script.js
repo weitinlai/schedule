@@ -770,8 +770,12 @@ class TimelineManager {
         document.getElementById('eventPathway').value = item.pathway;
         document.getElementById('eventItem').value = item.item;
         document.getElementById('eventDate').value = item.date;
-        document.getElementById('eventPreparation').value = item.preparation.join('\n');
-        document.getElementById('eventSchools').value = item.schools.join('\n');
+        const prepArr = Array.isArray(item.preparation) ? item.preparation : [];
+        const schoolsArr = Array.isArray(item.schools) ? item.schools : [];
+        const prepEl = document.getElementById('eventPreparation');
+        if (prepEl) prepEl.value = prepArr.join('\n');
+        const schoolsEl = document.getElementById('eventSchools');
+        if (schoolsEl) schoolsEl.value = schoolsArr.join('\n');
 
         // 簡章：描述、連結、附件
         const brochure = item.brochure || { description: '', links: [], files: [] };
